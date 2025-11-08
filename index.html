@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cosmetics Products —abdelaziz okasha (ID: 22100591)</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: #fce7f3;
+    margin: 30px;
+    color: #4a044e;
+  }
+
+  h2 {
+    text-align: center;
+    color: #9d174d;
+    font-size: 28px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 10px;
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e81010;
+  }
+
+  th {
+    background-color: #adf9a8;
+    color: #4a044e;
+  }
+
+  
+
+  img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+  }
+
+  button {
+    margin: 10px 8px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+  }
+
+  #add { background-color: #6bec48; }
+  #del { background-color: #b91c1c; }
+  #details { background-color: #9333ea; }
+
+  #output {
+    margin-top: 25px;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+  
+  }
+
+  #output img {
+    width: 130px;
+    height: 130px;
+    margin-top: 12px;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h2>Cosmetic Products </h2>
+
+<table id="productTable">
+  <thead>
+    <tr>
+      <th>Select</th>
+      <th>Product Name</th>
+      <th>ID</th>
+      <th>Price ($)</th>
+      <th>Image</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<div style="text-align:center;">
+  <button id="add">Add Product</button>
+  <button id="del">Delete Selected</button>
+  <button id="details">Show Details</button>
+</div>
+
+<div id="output"></div>
+
+<script>
+const products = [
+  {name:"Conditioner", id:"1", price:100, img:"59e11435-e3bb-4f84-ac00-244ccb4c3b53.jpg"},
+  {name:"Facial Cleanser", id:"2", price:150, img:"a66b6393-75d4-4a73-838f-93ac66eb70a5.jpg"},
+  {name:"Shampoo", id:"3", price:200, img:"14b5c789-786d-451f-a4b4-ce440c068efd.jpg"},
+  {name:"Body Mist", id:"4", price:250, img:"937e727d-4f68-4d3d-8e9c-e655ce6c9a43.jpg"},
+  {name:"Shampoo", id:"5", price:300, img:"faa487fb-db4b-4832-a70c-a7eadd832ff2.jpg"}
+];
+
+const tbody = document.querySelector("tbody");
+const output = document.getElementById("output");
+
+
+function renderTable() {
+  tbody.innerHTML = "";
+  products.forEach((p, i) => {
+    tbody.innerHTML += `
+      <tr>
+        <td><input type="radio" name="sel" value="${i}"></td>
+        <td>${p.name}</td>
+        <td>${p.id}</td>
+        <td>${p.price}</td>
+        <td><img src="${p.img}" alt="${p.name}"></td>
+      </tr>`;
+  });
+}
+renderTable();
+
+
+// Add new product
+document.getElementById("add").onclick = () => {
+  const name = prompt("Enter Product Name:");
+  const id = prompt("Enter Product ID:");
+  const price = prompt("Enter Product Price ($):");
+  const img = prompt("Enter Image Filename or URL:") || "https://via.placeholder.com/120?text=New+Item";
+
+  if (!name || !id || !price) return alert("Please enter all product details!");
+
+  products.push({name, id, price, img});
+  renderTable();
+  alert(" Product added successfully!");
+};
+
+// Delete selected product
+document.getElementById("del").onclick = () => {
+  const r = document.querySelector("input[name=sel]:checked");
+  if (!r) return alert("Select a product to delete!");
+  const idx = r.value;
+  const confirmDel = confirm(`Delete ${products[idx].name}?`);
+  if (confirmDel) {
+    products.splice(idx, 1);
+    renderTable();
+    output.style.display = "none";
+  }
+};
+
+// Show details
+document.getElementById("details").onclick = () => {
+  const r = document.querySelector("input[name=sel]:checked");
+  if (!r) return alert("Select a product first!");
+  const p = products[r.value];
+
+  output.style.display = "block";
+  output.innerHTML = `
+    <h3 style="color:#9d174d;">${p.name}</h3>
+    <p><strong>ID:</strong> ${p.id}</p>
+    <p><strong>Price:</strong> $${p.price}</p>
+    <img src="${p.img}" alt="${p.name}">
+    <p style="margin-top:10px; color:#6b21a8;"> Thank you for choosing our beauty line! </p>
+  `;z
+};
+</script>
+
+</body>
+</html>
